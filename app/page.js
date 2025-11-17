@@ -9,7 +9,7 @@ export default function HomePage() {
 
   return (
     <div style={{ padding: 24 }}>
-      {/* Breadcrumb */}
+      
       <Breadcrumb
         items={[
           {
@@ -18,7 +18,7 @@ export default function HomePage() {
         ]}
       />
 
-      {/* Main Card */}
+      
       <Card style={{ marginTop: 16, padding: 24 }}>
         <h1>Welcome to Student Management System</h1>
 
@@ -28,12 +28,12 @@ export default function HomePage() {
         </p>
 
         <div style={{ display: "flex", gap: 12 }}>
-          {/* Go to students */}
+         
           <Link href="/students">
             <Button type="primary">Go to Students Page</Button>
           </Link>
 
-          {/* Back button */}
+         
           <Button onClick={() => router.back()}>Back</Button>
         </div>
       </Card>

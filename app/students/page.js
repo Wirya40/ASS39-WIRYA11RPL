@@ -24,7 +24,7 @@ export default function StudentsPage() {
   const [form] = Form.useForm();
   const router = useRouter();
 
-  // Fetch students
+  
   const fetchStudents = async () => {
     setLoading(true);
     try {
@@ -42,7 +42,7 @@ export default function StudentsPage() {
     fetchStudents();
   }, []);
 
-  // Open modal
+  
   const openModal = (student = null) => {
     setEditingStudent(student);
     form.resetFields();
@@ -50,7 +50,7 @@ export default function StudentsPage() {
     setIsModalOpen(true);
   };
 
-  // Add / update
+  
   const handleSubmit = async () => {
     try {
       const values = await form.validateFields();
@@ -69,7 +69,7 @@ export default function StudentsPage() {
     }
   };
 
-  // Delete
+  
   const handleDelete = async (id) => {
     try {
       await axios.delete(API_URL, { data: { id } });
@@ -116,7 +116,7 @@ export default function StudentsPage() {
     },
   ];
 
-  // Loader
+ 
   if (loading)
     return (
       <div style={{ textAlign: "center", padding: 50 }}>
@@ -126,7 +126,7 @@ export default function StudentsPage() {
 
   return (
     <div style={{ padding: 24 }}>
-      {/* ⭐ Back Button */}
+      
       <Button onClick={() => router.back()} style={{ marginBottom: 16 }}>
         Back
       </Button>
@@ -149,7 +149,7 @@ export default function StudentsPage() {
         pagination={{ pageSize: 6 }}
       />
 
-      {/* Modal */}
+     
       <Modal
         title={editingStudent ? "Edit Student" : "Add Student"}
         open={isModalOpen}
